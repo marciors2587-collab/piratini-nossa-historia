@@ -1,0 +1,6 @@
+{
+  "name": "Piratini — Nossa História, Nossa Cidade",
+  "description": "Portal histórico, cultural e turístico oficial de Piratini, Rio Grande do Sul — primeira capital da República Rio-Grandense.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
