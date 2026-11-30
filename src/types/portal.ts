@@ -46,6 +46,7 @@ export interface HistoricLandmark {
   imageSrc?: string;
   imageAlt?: string;
   photoCredit?: string;
+  objectPosition?: 'object-center' | 'object-top' | 'object-bottom';
   galleryImages?: LandmarkImage[];
   preservationStatus?: string;
   historicalSource?: string;
@@ -212,6 +213,7 @@ export interface ExplorerPoint {
   imageSrc?: string;
   imageAlt?: string;
   photoCredit?: string;
+  objectPosition?: 'object-center' | 'object-top' | 'object-bottom';
 }
 
 export interface ExplorerRoute {

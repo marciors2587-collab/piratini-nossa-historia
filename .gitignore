@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Arquivos internos do AI Studio
+.aistudio/

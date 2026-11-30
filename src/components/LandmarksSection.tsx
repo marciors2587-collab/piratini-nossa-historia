@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  ArrowRight,
   ArrowUpRight,
   BookOpenCheck,
   Building2,
@@ -105,20 +106,20 @@ export const LandmarksSection: React.FC<LandmarksSectionProps> = ({
   return (
     <section
       id="lugares"
-      className="py-20 sm:py-24 bg-[#0C1210] border-b border-[#C9A86A]/15"
+      className="py-16 sm:py-22 bg-[#0D1710] border-b border-[#243B2C]"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-          <div className="max-w-3xl space-y-3">
-            <p className="text-xs font-mono tracking-widest text-[#C9A86A]">
-              03 · PRÉDIOS, SOBRADOS E DOSSIÊS HISTÓRICOS
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-7">
+          <div className="max-w-3xl space-y-2.5">
+            <p className="text-xs font-semibold tracking-wide uppercase text-[#3CD08E]">
+              03 · Lugares e Dossiês Históricos
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#EAE6DF] leading-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-[#F2F4F0] leading-tight">
               Patrimônio edificado e marcos históricos de Piratini
             </h2>
           </div>
-          <p className="text-sm text-[#A2ACA6] max-w-md leading-relaxed">
-            Cada prédio, sobrado ou local histórico identificado possui ficha individual com arquitetura, estado de preservação, fontes documentais, múltiplas fotografias quando disponíveis e conexão direta ao mapa GPS.
+          <p className="text-sm text-[#B5C0B8] max-w-md leading-relaxed">
+            Cada prédio, sobrado ou local histórico identificado possui ficha individual com arquitetura, estado de preservação, fontes documentais, múltiplas fotografias e conexão direta ao mapa GPS.
           </p>
         </div>
 
@@ -126,7 +127,7 @@ export const LandmarksSection: React.FC<LandmarksSectionProps> = ({
         <div
           role="group"
           aria-label="Filtrar prédios e marcos históricos"
-          className="flex flex-wrap items-center gap-2 mb-10"
+          className="flex flex-wrap items-center gap-2 mb-9"
         >
           {(
             [
@@ -151,10 +152,10 @@ export const LandmarksSection: React.FC<LandmarksSectionProps> = ({
                 key={option.id}
                 type="button"
                 onClick={() => setLandmarkFilter(option.id)}
-                className={`px-3.5 py-2 text-xs font-medium rounded-sm border transition-colors text-left sm:whitespace-nowrap tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A86A] ${
+                className={`px-4 py-2 text-xs font-semibold rounded-full border transition-colors text-left sm:whitespace-nowrap tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#42D392] ${
                   isActive
-                    ? 'bg-emerald-900 text-[#EAE6DF] border-[#C9A86A]/50'
-                    : 'bg-[#080D0B] text-[#A2ACA6] hover:text-[#EAE6DF] border-[#C9A86A]/20'
+                    ? 'bg-[#195538] text-[#F2F4F0] border-[#42D392]/60'
+                    : 'bg-[#132018] text-[#B5C0B8] hover:text-[#F2F4F0] border-[#243B2C]'
                 }`}
               >
                 {option.label}
@@ -167,12 +168,13 @@ export const LandmarksSection: React.FC<LandmarksSectionProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {visibleLandmarks.map((landmark, idx) => {
             const isLead = idx === 0 && landmarkFilter === 'todos';
-            const photoCount = landmark.galleryImages?.length ?? (landmark.imageSrc ? 1 : 0);
+            const photoCount =
+              landmark.galleryImages?.length ?? (landmark.imageSrc ? 1 : 0);
 
             return (
               <article
                 key={landmark.id}
-                className={`group flex flex-col justify-between border border-[#C9A86A]/20 bg-[#080D0B] hover:border-[#C9A86A]/45 transition-colors ${
+                className={`group flex flex-col justify-between rounded-2xl border border-[#243B2C] bg-[#132018] hover:border-[#3CD08E]/50 p-2.5 transition-colors ${
                   isLead ? 'md:col-span-2 lg:col-span-2' : ''
                 }`}
               >
@@ -184,64 +186,66 @@ export const LandmarksSection: React.FC<LandmarksSectionProps> = ({
                     imageSrc={landmark.imageSrc}
                     imageAlt={landmark.imageAlt}
                     photoCredit={landmark.photoCredit}
+                    objectPosition={landmark.objectPosition}
                     aspectClass={isLead ? 'aspect-[16/8]' : 'aspect-[16/10]'}
                     compact={!isLead}
                   />
 
-                  <div className="p-6 space-y-3">
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
-                      <span className="font-mono text-[#C9A86A]">
+                  <div className="p-4 pt-5 space-y-2.5">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                      <span className="font-semibold text-[#D4A843]">
                         {landmark.era}
                       </span>
                       {photoCount > 1 && (
                         <>
-                          <span aria-hidden="true" className="text-[#A2ACA6]">
+                          <span aria-hidden="true" className="text-[#9BA89F]">
                             ·
                           </span>
-                          <span className="font-mono text-[#A2ACA6] tabular-nums">
+                          <span className="text-[#9BA89F] tabular-nums">
                             {photoCount} fotografias
                           </span>
                         </>
                       )}
                       {landmark.coordinates && (
                         <>
-                          <span aria-hidden="true" className="text-[#A2ACA6]">
+                          <span aria-hidden="true" className="text-[#9BA89F]">
                             ·
                           </span>
-                          <span className="font-mono text-emerald-400">
+                          <span className="font-semibold text-[#3CD08E]">
                             GPS verificado
                           </span>
                         </>
                       )}
                     </div>
 
-                    <h3 className="font-serif text-2xl sm:text-[1.65rem] font-semibold text-[#EAE6DF] leading-snug">
+                    <h3 className="font-serif text-2xl font-semibold text-[#F2F4F0] leading-snug">
                       {landmark.name}
                     </h3>
 
                     {landmark.alternateName && (
-                      <p className="text-xs font-mono text-[#A2ACA6]">
+                      <p className="text-xs font-medium text-[#9BA89F]">
                         {landmark.alternateName}
                       </p>
                     )}
 
-                    <p className="text-sm text-[#A2ACA6] leading-relaxed">
+                    <p className="text-sm text-[#B5C0B8] leading-relaxed">
                       {landmark.shortDescription}
                     </p>
                   </div>
                 </div>
 
-                <div className="px-6 pb-6 pt-4 border-t border-[#C9A86A]/10 flex items-center justify-between gap-4">
-                  <span className="text-xs text-[#A2ACA6] truncate">
-                    {landmark.location}
+                <div className="px-4 pb-3 pt-3.5 border-t border-[#243B2C] flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-1.5 text-xs text-[#3CD08E] truncate">
+                    <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{landmark.location}</span>
                   </span>
                   <button
                     type="button"
                     onClick={() => onSelectLandmarkId(landmark.id)}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#DFC28D] hover:text-[#EAE6DF] whitespace-nowrap shrink-0 py-1.5 px-3 border border-[#C9A86A]/25 hover:border-[#C9A86A]/60 rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A86A]"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#07160E] bg-[#42D392] hover:bg-[#56DF9F] whitespace-nowrap shrink-0 py-2 px-4 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#42D392]"
                   >
-                    <span>Abrir Dossiê</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <span>Ver detalhes</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </article>
@@ -256,27 +260,27 @@ export const LandmarksSection: React.FC<LandmarksSectionProps> = ({
           role="dialog"
           aria-modal="true"
           aria-labelledby="landmark-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/88 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm"
           onClick={() => onSelectLandmarkId(null)}
         >
           <div
-            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#0B120F] border border-[#C9A86A]/35 p-6 sm:p-8 space-y-6"
+            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#101C14] border border-[#2C4836] p-5 sm:p-8 space-y-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-[#C9A86A]/15 pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#243B2C] pb-4">
               <div className="space-y-1">
-                <p className="text-xs font-mono text-[#C9A86A]">
-                  {selectedLandmark.code} · {selectedLandmark.era} · DOSSIÊ HISTÓRICO
+                <p className="text-xs font-semibold text-[#D4A843]">
+                  {selectedLandmark.code} · {selectedLandmark.era} · Dossiê Histórico
                 </p>
                 <h3
                   id="landmark-modal-title"
-                  className="font-serif text-2xl sm:text-3xl font-semibold text-[#EAE6DF]"
+                  className="font-serif text-2xl sm:text-3xl font-semibold text-[#F2F4F0]"
                 >
                   {selectedLandmark.name}
                 </h3>
                 {selectedLandmark.alternateName && (
-                  <p className="text-sm text-[#DFC28D]">
+                  <p className="text-sm font-medium text-[#3CD08E]">
                     {selectedLandmark.alternateName}
                   </p>
                 )}
@@ -286,7 +290,7 @@ export const LandmarksSection: React.FC<LandmarksSectionProps> = ({
                 type="button"
                 onClick={() => onSelectLandmarkId(null)}
                 aria-label="Fechar dossiê histórico"
-                className="inline-flex items-center justify-center w-10 h-10 border border-[#C9A86A]/30 text-[#EAE6DF] hover:text-[#DFC28D] hover:border-[#C9A86A] rounded-sm transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A86A]"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#243B2C] bg-[#132018] text-[#F2F4F0] hover:text-[#42D392] hover:border-[#3CD08E] transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#42D392]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -296,16 +300,17 @@ export const LandmarksSection: React.FC<LandmarksSectionProps> = ({
             <div className="space-y-3">
               <ArchivalFrame
                 motif={selectedLandmark.motif}
-                label={`${selectedLandmark.code} · REGISTRO VISUAL`}
+                label={`${selectedLandmark.code} · Registro Visual`}
                 sublabel={`Espaço reservado aguardando fotografia autêntica verificada de: ${selectedLandmark.name}`}
                 imageSrc={activeModalImage?.src}
                 imageAlt={activeModalImage?.alt ?? selectedLandmark.name}
                 photoCredit={activeModalImage?.credit}
+                objectPosition={selectedLandmark.objectPosition}
                 aspectClass="aspect-[16/9]"
               />
 
               {activeModalImage?.caption && (
-                <p className="text-xs text-[#A2ACA6] leading-relaxed">
+                <p className="text-xs text-[#B5C0B8] leading-relaxed">
                   {activeModalImage.caption}
                 </p>
               )}
@@ -313,10 +318,10 @@ export const LandmarksSection: React.FC<LandmarksSectionProps> = ({
               {/* Multi-photo Selector Strip */}
               {modalImages.length > 1 && (
                 <div className="space-y-2 pt-1">
-                  <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#C9A86A]">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#D4A843]">
                     <Camera className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>
-                      OUTRAS FOTOGRAFIAS E ÂNGULOS DESTE PATRIMÔNIO ({modalImages.length})
+                      Outras fotografias e ângulos ({modalImages.length})
                     </span>
                   </div>
                   <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
@@ -328,10 +333,10 @@ export const LandmarksSection: React.FC<LandmarksSectionProps> = ({
                           type="button"
                           onClick={() => setActiveImageIndex(i)}
                           aria-label={img.caption ?? `Ver fotografia ${i + 1}`}
-                          className={`relative aspect-[4/3] overflow-hidden border rounded-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A86A] ${
+                          className={`relative aspect-[4/3] overflow-hidden rounded-xl border-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#42D392] ${
                             isCurrent
-                              ? 'border-[#C9A86A] opacity-100'
-                              : 'border-[#C9A86A]/20 opacity-65 hover:opacity-100'
+                              ? 'border-[#42D392] opacity-100'
+                              : 'border-[#243B2C] opacity-65 hover:opacity-100'
                           }`}
                         >
                           <img
@@ -349,39 +354,39 @@ export const LandmarksSection: React.FC<LandmarksSectionProps> = ({
             </div>
 
             {/* Verified Location, Protection, Preservation & Sources */}
-            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 border-t border-b border-[#C9A86A]/15 text-sm">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 border-t border-b border-[#243B2C] text-sm">
               <div className="space-y-1">
-                <dt className="flex items-center gap-1.5 text-xs font-mono text-[#C9A86A]">
+                <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#3CD08E]">
                   <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>LOCALIZAÇÃO VERIFICADA</span>
+                  <span>Localização Verificada</span>
                 </dt>
-                <dd className="text-[#EAE6DF]">{selectedLandmark.location}</dd>
+                <dd className="text-[#F2F4F0]">{selectedLandmark.location}</dd>
               </div>
               <div className="space-y-1">
-                <dt className="flex items-center gap-1.5 text-xs font-mono text-[#C9A86A]">
+                <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#3CD08E]">
                   <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>PROTEÇÃO PATRIMONIAL</span>
+                  <span>Proteção Patrimonial</span>
                 </dt>
-                <dd className="text-[#EAE6DF]">{selectedLandmark.protection}</dd>
+                <dd className="text-[#F2F4F0]">{selectedLandmark.protection}</dd>
               </div>
               {selectedLandmark.preservationStatus && (
                 <div className="space-y-1">
-                  <dt className="flex items-center gap-1.5 text-xs font-mono text-[#C9A86A]">
+                  <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#D4A843]">
                     <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>ESTADO DE PRESERVAÇÃO</span>
+                    <span>Estado de Preservação</span>
                   </dt>
-                  <dd className="text-[#EAE6DF]/90 text-xs sm:text-sm leading-relaxed">
+                  <dd className="text-[#D6DDD7] text-xs sm:text-sm leading-relaxed">
                     {selectedLandmark.preservationStatus}
                   </dd>
                 </div>
               )}
               {selectedLandmark.historicalSource && (
                 <div className="space-y-1">
-                  <dt className="flex items-center gap-1.5 text-xs font-mono text-[#C9A86A]">
+                  <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#D4A843]">
                     <BookOpenCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>FONTES DOCUMENTAIS</span>
+                    <span>Fontes Documentais</span>
                   </dt>
-                  <dd className="text-[#A2ACA6] text-xs sm:text-sm leading-relaxed">
+                  <dd className="text-[#B5C0B8] text-xs sm:text-sm leading-relaxed">
                     {selectedLandmark.historicalSource}
                   </dd>
                 </div>
@@ -390,12 +395,12 @@ export const LandmarksSection: React.FC<LandmarksSectionProps> = ({
 
             {/* GPS Action Bar */}
             {selectedLandmark.explorerPointId && onFocusExplorerPoint && (
-              <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-[#080D0B] border border-[#C9A86A]/20">
-                <div className="text-xs text-[#A2ACA6]">
+              <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-[#132018] border border-[#243B2C]">
+                <div className="text-xs text-[#B5C0B8]">
                   {selectedLandmark.coordinates ? (
-                    <span className="font-mono tabular-nums">
-                      GPS confirmado: {selectedLandmark.coordinates.lat.toFixed(6)},{' '}
-                      {selectedLandmark.coordinates.lng.toFixed(6)}
+                    <span className="font-mono text-[#E5BF63] tabular-nums">
+                      GPS confirmado: {selectedLandmark.coordinates.lat.toFixed(5)}°,{' '}
+                      {selectedLandmark.coordinates.lng.toFixed(5)}°
                     </span>
                   ) : (
                     <span>
@@ -408,9 +413,9 @@ export const LandmarksSection: React.FC<LandmarksSectionProps> = ({
                   onClick={() =>
                     onFocusExplorerPoint(selectedLandmark.explorerPointId!)
                   }
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#EAE6DF] bg-emerald-900 hover:bg-emerald-800 border border-[#C9A86A]/40 rounded-sm transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#07160E] bg-[#42D392] hover:bg-[#56DF9F] rounded-full transition-colors whitespace-nowrap shrink-0"
                 >
-                  <MapPin className="w-3.5 h-3.5 text-[#DFC28D]" />
+                  <MapPin className="w-3.5 h-3.5" />
                   <span>Ver no Mapa GPS</span>
                 </button>
               </div>
@@ -420,17 +425,17 @@ export const LandmarksSection: React.FC<LandmarksSectionProps> = ({
             <div
               role="tablist"
               aria-label="Seções do dossiê histórico"
-              className="flex flex-wrap gap-1.5 p-1 bg-[#070A09] border border-[#C9A86A]/20 rounded-sm"
+              className="flex flex-wrap gap-1.5 p-1.5 bg-[#0C150F] border border-[#243B2C] rounded-full"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={dossierTab === 'historia'}
                 onClick={() => setDossierTab('historia')}
-                className={`px-3.5 py-2 text-xs font-medium rounded-sm transition-colors sm:whitespace-nowrap ${
+                className={`px-4 py-2 text-xs font-semibold rounded-full transition-colors sm:whitespace-nowrap ${
                   dossierTab === 'historia'
-                    ? 'bg-emerald-900 text-[#EAE6DF] border border-[#C9A86A]/35'
-                    : 'text-[#A2ACA6] hover:text-[#EAE6DF]'
+                    ? 'bg-[#195538] text-[#F2F4F0]'
+                    : 'text-[#B5C0B8] hover:text-[#F2F4F0]'
                 }`}
               >
                 História &amp; Visitação
@@ -440,10 +445,10 @@ export const LandmarksSection: React.FC<LandmarksSectionProps> = ({
                 role="tab"
                 aria-selected={dossierTab === 'arquitetura'}
                 onClick={() => setDossierTab('arquitetura')}
-                className={`px-3.5 py-2 text-xs font-medium rounded-sm transition-colors sm:whitespace-nowrap ${
+                className={`px-4 py-2 text-xs font-semibold rounded-full transition-colors sm:whitespace-nowrap ${
                   dossierTab === 'arquitetura'
-                    ? 'bg-emerald-900 text-[#EAE6DF] border border-[#C9A86A]/35'
-                    : 'text-[#A2ACA6] hover:text-[#EAE6DF]'
+                    ? 'bg-[#195538] text-[#F2F4F0]'
+                    : 'text-[#B5C0B8] hover:text-[#F2F4F0]'
                 }`}
               >
                 Arquitetura &amp; Cultura
@@ -453,27 +458,27 @@ export const LandmarksSection: React.FC<LandmarksSectionProps> = ({
                 role="tab"
                 aria-selected={dossierTab === 'curiosidades'}
                 onClick={() => setDossierTab('curiosidades')}
-                className={`px-3.5 py-2 text-xs font-medium rounded-sm transition-colors sm:whitespace-nowrap ${
+                className={`px-4 py-2 text-xs font-semibold rounded-full transition-colors sm:whitespace-nowrap ${
                   dossierTab === 'curiosidades'
-                    ? 'bg-emerald-900 text-[#EAE6DF] border border-[#C9A86A]/35'
-                    : 'text-[#A2ACA6] hover:text-[#EAE6DF]'
+                    ? 'bg-[#195538] text-[#F2F4F0]'
+                    : 'text-[#B5C0B8] hover:text-[#F2F4F0]'
                 }`}
               >
                 Curiosidades &amp; Conexões
               </button>
             </div>
 
-            {/* Tab 1: História & Visitação */}
+            {/* Tab 1 */}
             {dossierTab === 'historia' && (
               <div className="space-y-4">
-                <div className="space-y-4 text-sm sm:text-base text-[#EAE6DF]/90 leading-relaxed">
+                <div className="space-y-4 text-sm sm:text-base text-[#D6DDD7] leading-relaxed">
                   {selectedLandmark.fullDescription.map((paragraph, index) => (
                     <p key={index}>{paragraph}</p>
                   ))}
                 </div>
                 {selectedLandmark.visitingInfo && (
-                  <div className="p-4 bg-[#102019] border border-[#C9A86A]/20 text-sm text-[#DFC28D]">
-                    <strong className="font-medium text-[#EAE6DF]">
+                  <div className="p-4 rounded-xl bg-[#132018] border border-[#243B2C] text-sm text-[#E5BF63]">
+                    <strong className="font-semibold text-[#F2F4F0]">
                       Visitação:
                     </strong>{' '}
                     {selectedLandmark.visitingInfo}
@@ -482,48 +487,48 @@ export const LandmarksSection: React.FC<LandmarksSectionProps> = ({
               </div>
             )}
 
-            {/* Tab 2: Arquitetura & Importância Cultural */}
+            {/* Tab 2 */}
             {dossierTab === 'arquitetura' && (
-              <div className="space-y-5">
-                <div className="p-5 bg-[#080D0B] border border-[#C9A86A]/20 space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#C9A86A]">
+              <div className="space-y-4">
+                <div className="p-5 rounded-2xl bg-[#132018] border border-[#243B2C] space-y-2">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#3CD08E]">
                     <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>CARACTERÍSTICAS ARQUITETÔNICAS</span>
+                    <span>Características Arquitetônicas</span>
                   </div>
-                  <p className="text-sm sm:text-base text-[#EAE6DF]/90 leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#D6DDD7] leading-relaxed">
                     {selectedLandmark.architecture}
                   </p>
                 </div>
 
-                <div className="p-5 bg-[#080D0B] border border-[#C9A86A]/20 space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#C9A86A]">
+                <div className="p-5 rounded-2xl bg-[#132018] border border-[#243B2C] space-y-2">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#D4A843]">
                     <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>IMPORTÂNCIA CULTURAL E HISTÓRICA</span>
+                    <span>Importância Cultural e Histórica</span>
                   </div>
-                  <p className="text-sm sm:text-base text-[#EAE6DF]/90 leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#D6DDD7] leading-relaxed">
                     {selectedLandmark.culturalImportance}
                   </p>
                 </div>
               </div>
             )}
 
-            {/* Tab 3: Curiosidades Documentadas & Lugares Relacionados */}
+            {/* Tab 3 */}
             {dossierTab === 'curiosidades' && (
               <div className="space-y-6">
                 <div className="space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#C9A86A]">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#D4A843]">
                     <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>CURIOSIDADES DOCUMENTADAS</span>
+                    <span>Curiosidades Documentadas</span>
                   </div>
-                  <ul className="space-y-2.5 text-sm text-[#EAE6DF]/90 leading-relaxed">
+                  <ul className="space-y-2.5 text-sm text-[#D6DDD7] leading-relaxed">
                     {selectedLandmark.documentedCuriosities.map((item, idx) => (
                       <li
                         key={idx}
-                        className="p-3.5 bg-[#080D0B] border border-[#C9A86A]/15 flex items-start gap-3"
+                        className="p-4 rounded-xl bg-[#132018] border border-[#243B2C] flex items-start gap-3"
                       >
                         <span
                           aria-hidden="true"
-                          className="mt-1.5 w-1.5 h-1.5 bg-[#C9A86A] shrink-0"
+                          className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#42D392] shrink-0"
                         />
                         <span>{item}</span>
                       </li>
@@ -532,9 +537,9 @@ export const LandmarksSection: React.FC<LandmarksSectionProps> = ({
                 </div>
 
                 {relatedLandmarks.length > 0 && (
-                  <div className="space-y-3 pt-4 border-t border-[#C9A86A]/15">
-                    <p className="text-xs font-mono text-[#C9A86A]">
-                      LUGARES RELACIONADOS NO CIRCUITO HISTÓRICO
+                  <div className="space-y-3 pt-4 border-t border-[#243B2C]">
+                    <p className="text-xs font-semibold text-[#3CD08E]">
+                      Lugares Relacionados no Circuito Histórico
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {relatedLandmarks.map((rel) => (
@@ -542,17 +547,17 @@ export const LandmarksSection: React.FC<LandmarksSectionProps> = ({
                           key={rel.id}
                           type="button"
                           onClick={() => onSelectLandmarkId(rel.id)}
-                          className="flex items-center justify-between gap-2 p-3.5 text-left bg-[#080D0B] hover:bg-[#102019] border border-[#C9A86A]/20 hover:border-[#C9A86A]/55 rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A86A]"
+                          className="flex items-center justify-between gap-2 p-3.5 text-left bg-[#132018] hover:bg-[#195538]/40 border border-[#243B2C] hover:border-[#3CD08E]/50 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#42D392]"
                         >
                           <div className="min-w-0">
-                            <span className="block text-[11px] font-mono text-[#C9A86A]">
+                            <span className="block text-[11px] font-semibold text-[#D4A843]">
                               {rel.code}
                             </span>
-                            <span className="block text-sm font-medium text-[#EAE6DF] truncate">
+                            <span className="block text-sm font-semibold text-[#F2F4F0] truncate">
                               {rel.name}
                             </span>
                           </div>
-                          <ArrowUpRight className="w-4 h-4 text-[#DFC28D] shrink-0" />
+                          <ArrowUpRight className="w-4 h-4 text-[#42D392] shrink-0" />
                         </button>
                       ))}
                     </div>

@@ -74,19 +74,19 @@ export const OntemHojeSection: React.FC<OntemHojeSectionProps> = ({
   return (
     <section
       id="ontem-e-hoje"
-      className="py-20 sm:py-24 bg-[#070A09] border-b border-[#C9A86A]/15"
+      className="py-16 sm:py-22 bg-[#0A110C] border-b border-[#243B2C]"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-8">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-3xl space-y-3">
-            <p className="text-xs font-mono tracking-widest text-[#C9A86A]">
-              02C · PIRATINI: ONTEM E HOJE
+          <div className="max-w-3xl space-y-2.5">
+            <p className="text-xs font-semibold tracking-wide uppercase text-[#3CD08E]">
+              02C · Piratini: Ontem e Hoje
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#EAE6DF] leading-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-[#F2F4F0] leading-tight">
               Comparador histórico dos monumentos da cidade
             </h2>
-            <p className="text-base text-[#A2ACA6] leading-relaxed">
+            <p className="text-base text-[#B5C0B8] leading-relaxed">
               Deslize o cursor ou utilize os controles para contrastar a memória histórica de cada local com sua preservação contemporânea. Somente anos e contextos confirmados são exibidos.
             </p>
           </div>
@@ -98,7 +98,7 @@ export const OntemHojeSection: React.FC<OntemHojeSectionProps> = ({
                 onClick={() =>
                   onFocusExplorerPoint(linkedLandmark.explorerPointId!)
                 }
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-[#DFC28D] hover:text-[#EAE6DF] border border-[#C9A86A]/30 hover:border-[#C9A86A]/65 bg-[#0C1210] rounded-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A86A]"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#E5BF63] hover:text-[#F2F4F0] border border-[#D4A843]/45 hover:border-[#D4A843] bg-[#132018] rounded-full transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A843]"
               >
                 <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Ver no Mapa GPS</span>
@@ -108,7 +108,7 @@ export const OntemHojeSection: React.FC<OntemHojeSectionProps> = ({
             <button
               type="button"
               onClick={() => onOpenLandmarkDossier(current.landmarkId)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-[#DFC28D] hover:text-[#EAE6DF] border border-[#C9A86A]/30 hover:border-[#C9A86A]/65 bg-[#0C1210] rounded-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A86A]"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-[#07160E] bg-[#42D392] hover:bg-[#56DF9F] rounded-full transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#42D392]"
             >
               <span>Abrir Dossiê Completo</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -116,7 +116,7 @@ export const OntemHojeSection: React.FC<OntemHojeSectionProps> = ({
           </div>
         </div>
 
-        {/* Monument Selector */}
+        {/* Monument Selector (APK Gold active strip) */}
         <div
           role="group"
           aria-label="Selecionar monumento para comparar Ontem e Hoje"
@@ -132,10 +132,10 @@ export const OntemHojeSection: React.FC<OntemHojeSectionProps> = ({
                   setSelectedId(item.id);
                   setSliderPercent(50);
                 }}
-                className={`px-4 py-2.5 text-xs font-medium rounded-sm border transition-colors text-left sm:whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A86A] ${
+                className={`px-4 py-2.5 text-xs font-semibold rounded-full border transition-colors text-left sm:whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A843] ${
                   isSelected
-                    ? 'bg-emerald-900 text-[#EAE6DF] border-[#C9A86A]/50'
-                    : 'bg-[#0C1210] text-[#A2ACA6] hover:text-[#EAE6DF] border-[#C9A86A]/20'
+                    ? 'bg-[#C9A044] text-[#0A110C] border-[#D4A843]'
+                    : 'bg-[#132018] text-[#B5C0B8] hover:text-[#F2F4F0] border-[#243B2C]'
                 }`}
               >
                 {item.title}
@@ -145,7 +145,7 @@ export const OntemHojeSection: React.FC<OntemHojeSectionProps> = ({
         </div>
 
         {/* Interactive Sliding Comparator Stage */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           <div className="lg:col-span-8 space-y-4">
             <div
               ref={containerRef}
@@ -153,23 +153,24 @@ export const OntemHojeSection: React.FC<OntemHojeSectionProps> = ({
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerUp}
-              className="relative w-full aspect-[16/10] overflow-hidden border border-[#C9A86A]/30 bg-[#080D0B] cursor-ew-resize select-none touch-none"
+              className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl border border-[#243B2C] bg-[#0B140E] cursor-ew-resize select-none touch-none"
               aria-label={`Comparador interativo Ontem e Hoje de ${current.title}`}
             >
-              {/* Base Layer: HOJE (Contemporary Emerald-Obsidian Plate) */}
+              {/* Base Layer: HOJE */}
               <div className="absolute inset-0">
                 <ArchivalFrame
                   motif={current.motif}
-                  label={`HOJE · ${current.todayYear.toUpperCase()}`}
+                  label={`Hoje · ${current.todayYear}`}
                   sublabel="Espaço reservado aguardando fotografia atual verificada de Piratini, RS"
                   imageSrc={current.todayImageSrc}
                   imageAlt={current.todayImageAlt}
                   photoCredit={current.todayPhotoCredit}
                   aspectClass="h-full w-full"
+                  rounded={false}
                 />
               </div>
 
-              {/* Clipped Overlay Layer: ONTEM (Sepia/Brass Historical Plate) */}
+              {/* Clipped Overlay Layer: ONTEM */}
               <div
                 className="absolute inset-0"
                 style={{
@@ -177,39 +178,39 @@ export const OntemHojeSection: React.FC<OntemHojeSectionProps> = ({
                 }}
               >
                 {current.yesterdayImageSrc ? (
-                  <div className="relative w-full h-full border-r border-[#DFC28D] sepia-[0.35]">
+                  <div className="relative w-full h-full border-r-2 border-[#D4A843] sepia-[0.25]">
                     <ArchivalFrame
                       motif={current.motif}
-                      label={`ONTEM · ${current.yesterdayYear.toUpperCase()}`}
+                      label={`Ontem · ${current.yesterdayYear}`}
                       imageSrc={current.yesterdayImageSrc}
                       imageAlt={current.yesterdayImageAlt}
                       photoCredit={current.yesterdayPhotoCredit}
                       aspectClass="h-full w-full"
+                      rounded={false}
                     />
                   </div>
                 ) : (
-                  <div className="relative w-full h-full bg-gradient-to-br from-[#1A150F] via-[#120E0A] to-[#090705] border-r border-[#DFC28D] flex flex-col justify-between p-4 sm:p-5">
-                    <div className="pointer-events-none absolute inset-2.5 border border-[#C9A86A]/25" />
-                    <div className="relative z-10 flex items-center justify-between gap-2 text-[11px] font-mono tracking-wider text-[#DFC28D] px-1">
+                  <div className="relative w-full h-full bg-gradient-to-br from-[#1A160D] via-[#121009] to-[#0A110C] border-r-2 border-[#D4A843] flex flex-col justify-between p-4 sm:p-5">
+                    <div className="relative z-10 flex items-center justify-between gap-2 text-xs font-medium text-[#E5BF63]">
                       <span className="truncate">
-                        ONTEM · {current.yesterdayYear.toUpperCase()}
+                        Ontem · {current.yesterdayYear}
                       </span>
-                      <span className="shrink-0 text-[#C9A86A]/80">
-                        ARQUIVO HISTÓRICO
+                      <span className="shrink-0 text-[#D4A843]/80">
+                        Arquivo Histórico
                       </span>
                     </div>
 
                     <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 gap-2">
-                      <p className="text-xs font-mono tracking-wider text-[#DFC28D]">
-                        FOTOGRAFIA DE ÉPOCA EM CURADORIA
+                      <p className="text-xs font-semibold tracking-wide text-[#E5BF63]">
+                        Fotografia de Época em Curadoria
                       </p>
-                      <p className="text-xs text-[#C9A86A]/80 max-w-sm leading-relaxed">
+                      <p className="text-xs text-[#B5C0B8] max-w-sm leading-relaxed">
                         Espaço reservado aguardando fotografia histórica autêntica de arquivo para comparação no mesmo ângulo.
                       </p>
                     </div>
 
-                    <div className="relative z-10 border-t border-[#C9A86A]/20 pt-2.5 px-1">
-                      <p className="text-xs text-[#DFC28D]/85 leading-snug">
+                    <div className="relative z-10 border-t border-[#D4A843]/25 pt-2.5">
+                      <p className="text-xs text-[#E5BF63]/85 leading-snug">
                         {current.yesterdayYear} · Piratini, RS
                       </p>
                     </div>
@@ -220,23 +221,23 @@ export const OntemHojeSection: React.FC<OntemHojeSectionProps> = ({
               {/* Vertical Divider Handle */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-[#DFC28D]"
+                className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-[#D4A843]"
                 style={{ left: `${sliderPercent}%` }}
               >
-                <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#070A09] border border-[#DFC28D] flex items-center justify-center text-[#DFC28D] shadow-lg">
+                <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#132018] border-2 border-[#D4A843] flex items-center justify-center text-[#E5BF63] shadow-lg">
                   <ArrowLeftRight className="w-4 h-4" />
                 </div>
               </div>
             </div>
 
             {/* Accessible Slider + Quick View Presets */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 border border-[#C9A86A]/20 bg-[#0C1210]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl border border-[#243B2C] bg-[#132018]">
               <div className="flex items-center gap-3 flex-1">
                 <label
                   htmlFor="ontem-hoje-range"
-                  className="text-xs font-mono text-[#C9A86A] whitespace-nowrap"
+                  className="text-xs font-semibold text-[#D4A843] whitespace-nowrap tabular-nums"
                 >
-                  PROPORÇÃO ({sliderPercent}%)
+                  Proporção ({sliderPercent}%)
                 </label>
                 <input
                   id="ontem-hoje-range"
@@ -245,7 +246,7 @@ export const OntemHojeSection: React.FC<OntemHojeSectionProps> = ({
                   max={96}
                   value={sliderPercent}
                   onChange={(e) => setSliderPercent(Number(e.target.value))}
-                  className="w-full accent-[#C9A86A] cursor-pointer"
+                  className="w-full accent-[#42D392] cursor-pointer"
                 />
               </div>
 
@@ -253,21 +254,21 @@ export const OntemHojeSection: React.FC<OntemHojeSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => setSliderPercent(92)}
-                  className="px-3 py-1.5 text-xs font-medium bg-[#080D0B] hover:bg-[#102019] text-[#DFC28D] border border-[#C9A86A]/25 rounded-sm transition-colors"
+                  className="px-3.5 py-2 text-xs font-semibold bg-[#0C150F] hover:bg-[#195538]/40 text-[#E5BF63] border border-[#243B2C] rounded-full transition-colors"
                 >
                   Ontem
                 </button>
                 <button
                   type="button"
                   onClick={() => setSliderPercent(50)}
-                  className="px-3 py-1.5 text-xs font-medium bg-[#080D0B] hover:bg-[#102019] text-[#EAE6DF] border border-[#C9A86A]/25 rounded-sm transition-colors"
+                  className="px-3.5 py-2 text-xs font-semibold bg-[#0C150F] hover:bg-[#195538]/40 text-[#F2F4F0] border border-[#243B2C] rounded-full transition-colors"
                 >
                   50 / 50
                 </button>
                 <button
                   type="button"
                   onClick={() => setSliderPercent(8)}
-                  className="px-3 py-1.5 text-xs font-medium bg-[#080D0B] hover:bg-[#102019] text-[#DFC28D] border border-[#C9A86A]/25 rounded-sm transition-colors"
+                  className="px-3.5 py-2 text-xs font-semibold bg-[#0C150F] hover:bg-[#195538]/40 text-[#3CD08E] border border-[#243B2C] rounded-full transition-colors"
                 >
                   Hoje
                 </button>
@@ -276,36 +277,38 @@ export const OntemHojeSection: React.FC<OntemHojeSectionProps> = ({
           </div>
 
           {/* Right Context Panel */}
-          <div className="lg:col-span-4 border border-[#C9A86A]/20 bg-[#0C1210] p-6 space-y-6">
-            <div className="space-y-1 border-b border-[#C9A86A]/15 pb-4">
-              <p className="text-xs font-mono text-[#C9A86A]">IDENTIFICAÇÃO</p>
-              <h3 className="font-serif text-2xl font-semibold text-[#EAE6DF]">
+          <div className="lg:col-span-4 rounded-2xl border border-[#243B2C] bg-[#132018] p-6 space-y-5">
+            <div className="space-y-1 border-b border-[#243B2C] pb-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#3CD08E]">
+                Identificação
+              </p>
+              <h3 className="font-serif text-2xl font-semibold text-[#F2F4F0]">
                 {current.title}
               </h3>
-              <p className="text-xs text-[#A2ACA6]">{current.location}</p>
+              <p className="text-xs text-[#9BA89F]">{current.location}</p>
             </div>
 
-            <div className="space-y-4">
-              <div className="p-4 bg-[#14110C] border border-[#C9A86A]/20 space-y-1.5">
-                <p className="text-[11px] font-mono text-[#DFC28D]">
-                  ONTEM · {current.yesterdayYear}
+            <div className="space-y-3.5">
+              <div className="p-4 rounded-xl bg-[#1A160C] border border-[#D4A843]/30 space-y-1.5">
+                <p className="text-xs font-semibold text-[#E5BF63]">
+                  Ontem · {current.yesterdayYear}
                 </p>
-                <p className="text-sm text-[#EAE6DF]/90 leading-relaxed">
+                <p className="text-sm text-[#EAECE7] leading-relaxed">
                   {current.yesterdayContext}
                 </p>
               </div>
 
-              <div className="p-4 bg-[#0D1A15] border border-[#C9A86A]/20 space-y-1.5">
-                <p className="text-[11px] font-mono text-[#C9A86A]">
-                  HOJE · {current.todayYear}
+              <div className="p-4 rounded-xl bg-[#0E1E15] border border-[#3CD08E]/25 space-y-1.5">
+                <p className="text-xs font-semibold text-[#3CD08E]">
+                  Hoje · {current.todayYear}
                 </p>
-                <p className="text-sm text-[#EAE6DF]/90 leading-relaxed">
+                <p className="text-sm text-[#EAECE7] leading-relaxed">
                   {current.todayContext}
                 </p>
               </div>
             </div>
 
-            <p className="text-xs text-[#A2ACA6] leading-relaxed border-t border-[#C9A86A]/15 pt-4">
+            <p className="text-xs text-[#9BA89F] leading-relaxed border-t border-[#243B2C] pt-4">
               {current.archivalStatusNote}
             </p>
           </div>

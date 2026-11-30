@@ -3,63 +3,26 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { lazy, Suspense, useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
+import { AppDownloadSection } from './components/AppDownloadSection';
+import { BeyondTimeSection } from './components/BeyondTimeSection';
+import { CultureSection } from './components/CultureSection';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { ExplorerSection } from './components/ExplorerSection';
 import { Footer } from './components/Footer';
+import { GallerySection } from './components/GallerySection';
 import { HeroSection } from './components/HeroSection';
+import { HistorySection } from './components/HistorySection';
+import { LandmarksSection } from './components/LandmarksSection';
 import { Navbar } from './components/Navbar';
+import { OntemHojeSection } from './components/OntemHojeSection';
+import { ProjectAboutSection } from './components/ProjectAboutSection';
+import { SecretsSection } from './components/SecretsSection';
+import { TourismSection } from './components/TourismSection';
 import {
   EXPLORER_POINTS,
   ONTEM_HOJE_COMPARISONS,
 } from './data/piratiniData';
-
-const AndroidAppSection = lazy(() =>
-  import('./components/AndroidAppSection').then((m) => ({ default: m.AndroidAppSection }))
-);
-const BeyondTimeSection = lazy(() =>
-  import('./components/BeyondTimeSection').then((m) => ({ default: m.BeyondTimeSection }))
-);
-const CultureSection = lazy(() =>
-  import('./components/CultureSection').then((m) => ({ default: m.CultureSection }))
-);
-const ExplorerSection = lazy(() =>
-  import('./components/ExplorerSection').then((m) => ({ default: m.ExplorerSection }))
-);
-const GallerySection = lazy(() =>
-  import('./components/GallerySection').then((m) => ({ default: m.GallerySection }))
-);
-const HistorySection = lazy(() =>
-  import('./components/HistorySection').then((m) => ({ default: m.HistorySection }))
-);
-const LandmarksSection = lazy(() =>
-  import('./components/LandmarksSection').then((m) => ({ default: m.LandmarksSection }))
-);
-const OntemHojeSection = lazy(() =>
-  import('./components/OntemHojeSection').then((m) => ({ default: m.OntemHojeSection }))
-);
-const ProjectAboutSection = lazy(() =>
-  import('./components/ProjectAboutSection').then((m) => ({ default: m.ProjectAboutSection }))
-);
-const SecretsSection = lazy(() =>
-  import('./components/SecretsSection').then((m) => ({ default: m.SecretsSection }))
-);
-const TourismSection = lazy(() =>
-  import('./components/TourismSection').then((m) => ({ default: m.TourismSection }))
-);
-
-function SectionFallback() {
-  return (
-    <div
-      className="min-h-[180px] flex items-center justify-center bg-[#070A09]"
-      role="status"
-      aria-live="polite"
-    >
-      <span className="text-xs tracking-widest text-[#C9A86A]">
-        CARREGANDO CONTEÚDO...
-      </span>
-    </div>
-  );
-}
 
 export default function App() {
   const [selectedLandmarkId, setSelectedLandmarkId] = useState<string | null>(
@@ -116,10 +79,10 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#070A09] text-[#EAE6DF] flex flex-col">
+    <div className="min-h-screen bg-[#0A110C] text-[#F2F4F0] flex flex-col pb-[62px] lg:pb-0">
       <a
         href="#conteudo-principal"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#C9A86A] focus:text-[#070A09] focus:text-xs focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#42D392] focus:text-[#07160E] focus:rounded-full focus:text-xs focus:font-semibold"
       >
         Ir para o conteúdo principal
       </a>
@@ -129,74 +92,37 @@ export default function App() {
       <main id="conteudo-principal" className="flex-1">
         <ErrorBoundary>
           <HeroSection />
-
-          <Suspense fallback={<SectionFallback />}>
-            <ProjectAboutSection />
-          </Suspense>
-
-          <Suspense fallback={<SectionFallback />}>
-            <HistorySection />
-          </Suspense>
-
-          <Suspense fallback={<SectionFallback />}>
-            <BeyondTimeSection
-              onOpenLandmarkDossier={handleOpenLandmarkDossier}
-            />
-          </Suspense>
-
-          <Suspense fallback={<SectionFallback />}>
-            <OntemHojeSection
-              selectedComparisonId={selectedComparisonId}
-              onSelectComparisonId={setSelectedComparisonId}
-              onOpenLandmarkDossier={handleOpenLandmarkDossier}
-              onFocusExplorerPoint={handleFocusExplorerPoint}
-            />
-          </Suspense>
-
-          <Suspense fallback={<SectionFallback />}>
-            <LandmarksSection
-              selectedLandmarkId={selectedLandmarkId}
-              onSelectLandmarkId={setSelectedLandmarkId}
-              onFocusExplorerPoint={handleFocusExplorerPoint}
-            />
-          </Suspense>
-
-          <Suspense fallback={<SectionFallback />}>
-            <ExplorerSection
-              selectedPointId={selectedExplorerPointId}
-              onSelectPointId={setSelectedExplorerPointId}
-              onOpenLandmarkDossier={handleOpenLandmarkDossier}
-              onInspectGalleryPlate={handleInspectGalleryPlate}
-            />
-          </Suspense>
-
-          <Suspense fallback={<SectionFallback />}>
-            <GallerySection
-              activePlateId={activeGalleryPlateId}
-              onActivePlateIdChange={setActiveGalleryPlateId}
-              onOpenLandmarkDossier={handleOpenLandmarkDossier}
-              onFocusExplorerPoint={handleFocusExplorerPoint}
-              onOpenComparison={handleOpenComparison}
-            />
-          </Suspense>
-
-          <Suspense fallback={<SectionFallback />}>
-            <SecretsSection
-              onOpenLandmarkDossier={handleOpenLandmarkDossier}
-            />
-          </Suspense>
-
-          <Suspense fallback={<SectionFallback />}>
-            <CultureSection />
-          </Suspense>
-
-          <Suspense fallback={<SectionFallback />}>
-            <TourismSection />
-          </Suspense>
-
-          <Suspense fallback={<SectionFallback />}>
-            <AndroidAppSection />
-          </Suspense>
+          <ProjectAboutSection />
+          <HistorySection />
+          <BeyondTimeSection onOpenLandmarkDossier={handleOpenLandmarkDossier} />
+          <OntemHojeSection
+            selectedComparisonId={selectedComparisonId}
+            onSelectComparisonId={setSelectedComparisonId}
+            onOpenLandmarkDossier={handleOpenLandmarkDossier}
+            onFocusExplorerPoint={handleFocusExplorerPoint}
+          />
+          <LandmarksSection
+            selectedLandmarkId={selectedLandmarkId}
+            onSelectLandmarkId={setSelectedLandmarkId}
+            onFocusExplorerPoint={handleFocusExplorerPoint}
+          />
+          <ExplorerSection
+            selectedPointId={selectedExplorerPointId}
+            onSelectPointId={setSelectedExplorerPointId}
+            onOpenLandmarkDossier={handleOpenLandmarkDossier}
+            onInspectGalleryPlate={handleInspectGalleryPlate}
+          />
+          <GallerySection
+            activePlateId={activeGalleryPlateId}
+            onActivePlateIdChange={setActiveGalleryPlateId}
+            onOpenLandmarkDossier={handleOpenLandmarkDossier}
+            onFocusExplorerPoint={handleFocusExplorerPoint}
+            onOpenComparison={handleOpenComparison}
+          />
+          <SecretsSection onOpenLandmarkDossier={handleOpenLandmarkDossier} />
+          <CultureSection />
+          <TourismSection />
+          <AppDownloadSection />
         </ErrorBoundary>
       </main>
 
@@ -204,4 +130,3 @@ export default function App() {
     </div>
   );
 }
-0

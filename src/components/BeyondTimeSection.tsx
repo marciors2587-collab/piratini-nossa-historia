@@ -1,5 +1,11 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Users, Calendar } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  Users,
+} from 'lucide-react';
 import { HISTORIC_LANDMARKS, TIMELINE_PERIODS } from '../data/piratiniData';
 import { ArchivalFrame } from './ArchivalFrame';
 
@@ -32,19 +38,19 @@ export const BeyondTimeSection: React.FC<BeyondTimeSectionProps> = ({
   return (
     <section
       id="alem-do-tempo"
-      className="py-20 sm:py-24 bg-[#0C1210] border-b border-[#C9A86A]/15"
+      className="py-16 sm:py-22 bg-[#0D1710] border-b border-[#243B2C]"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-8">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-3xl space-y-3">
-            <p className="text-xs font-mono tracking-widest text-[#C9A86A]">
-              02B · PIRATINI ALÉM DO TEMPO · LINHA DO TEMPO INTERATIVA
+          <div className="max-w-3xl space-y-2.5">
+            <p className="text-xs font-semibold tracking-wide uppercase text-[#3CD08E]">
+              02B · Piratini Além do Tempo · Linha do Tempo Interativa
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#EAE6DF] leading-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-[#F2F4F0] leading-tight">
               A memória de Piratini através dos séculos
             </h2>
-            <p className="text-base text-[#A2ACA6] leading-relaxed">
+            <p className="text-base text-[#B5C0B8] leading-relaxed">
               Navegue pelos períodos históricos para explorar acontecimentos confirmados, personagens documentados e os monumentos ligados a cada época.
             </p>
           </div>
@@ -54,11 +60,11 @@ export const BeyondTimeSection: React.FC<BeyondTimeSectionProps> = ({
               type="button"
               onClick={handlePrev}
               aria-label="Período anterior"
-              className="inline-flex items-center justify-center w-11 h-11 border border-[#C9A86A]/30 bg-[#080D0B] text-[#EAE6DF] hover:text-[#DFC28D] hover:border-[#C9A86A] rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A86A]"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-[#243B2C] bg-[#132018] text-[#F2F4F0] hover:text-[#42D392] hover:border-[#3CD08E]/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#42D392]"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="px-3 text-xs font-mono text-[#A2ACA6] tabular-nums">
+            <span className="px-3 text-xs font-semibold text-[#D4A843] tabular-nums">
               {String(activeIndex + 1).padStart(2, '0')} /{' '}
               {String(TIMELINE_PERIODS.length).padStart(2, '0')}
             </span>
@@ -66,7 +72,7 @@ export const BeyondTimeSection: React.FC<BeyondTimeSectionProps> = ({
               type="button"
               onClick={handleNext}
               aria-label="Próximo período"
-              className="inline-flex items-center justify-center w-11 h-11 border border-[#C9A86A]/30 bg-[#080D0B] text-[#EAE6DF] hover:text-[#DFC28D] hover:border-[#C9A86A] rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A86A]"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-[#243B2C] bg-[#132018] text-[#F2F4F0] hover:text-[#42D392] hover:border-[#3CD08E]/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#42D392]"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -77,7 +83,7 @@ export const BeyondTimeSection: React.FC<BeyondTimeSectionProps> = ({
         <div
           role="tablist"
           aria-label="Seleção de períodos na linha do tempo de Piratini"
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border border-[#C9A86A]/20 bg-[#080D0B] divide-y sm:divide-y-0 sm:divide-x divide-[#C9A86A]/15"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"
         >
           {TIMELINE_PERIODS.map((period, idx) => {
             const isSelected = idx === activeIndex;
@@ -88,16 +94,20 @@ export const BeyondTimeSection: React.FC<BeyondTimeSectionProps> = ({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveIndex(idx)}
-                className={`p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C9A86A] ${
+                className={`p-4 rounded-2xl border text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#42D392] ${
                   isSelected
-                    ? 'bg-emerald-950/90 text-[#EAE6DF] border-b-2 border-b-[#C9A86A]'
-                    : 'bg-transparent text-[#A2ACA6] hover:bg-[#0F1A15] hover:text-[#EAE6DF]'
+                    ? 'bg-[#195538] text-[#F2F4F0] border-[#42D392]/60'
+                    : 'bg-[#132018] text-[#B5C0B8] hover:bg-[#17291E] hover:text-[#F2F4F0] border-[#243B2C]'
                 }`}
               >
-                <span className="block font-mono text-xs sm:text-sm text-[#C9A86A] tabular-nums">
+                <span
+                  className={`block text-xs font-semibold tabular-nums ${
+                    isSelected ? 'text-[#42D392]' : 'text-[#D4A843]'
+                  }`}
+                >
                   {period.yearLabel}
                 </span>
-                <span className="mt-1 block font-serif text-base font-medium leading-snug line-clamp-2">
+                <span className="mt-1 block font-serif text-base font-semibold leading-snug line-clamp-2">
                   {period.eraTitle}
                 </span>
               </button>
@@ -109,54 +119,54 @@ export const BeyondTimeSection: React.FC<BeyondTimeSectionProps> = ({
         <div
           role="tabpanel"
           aria-label={currentPeriod.eraTitle}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border border-[#C9A86A]/20 bg-[#080D0B] p-6 sm:p-8 lg:p-10"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start rounded-2xl border border-[#243B2C] bg-[#132018] p-6 sm:p-8 lg:p-10"
         >
           {/* Left Narrative, Events & Characters */}
-          <div className="lg:col-span-7 space-y-8">
-            <header className="space-y-2 border-b border-[#C9A86A]/15 pb-5">
-              <div className="flex items-center gap-2 text-xs font-mono text-[#C9A86A]">
+          <div className="lg:col-span-7 space-y-7">
+            <header className="space-y-2 border-b border-[#243B2C] pb-5">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#D4A843]">
                 <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
                 <span className="tabular-nums">{currentPeriod.yearLabel}</span>
                 <span aria-hidden="true">·</span>
-                <span>REGISTRO CRONOLÓGICO</span>
+                <span>Registro Cronológico</span>
               </div>
-              <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#EAE6DF]">
+              <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#F2F4F0]">
                 {currentPeriod.eraTitle}
               </h3>
-              <p className="text-sm sm:text-base text-[#EAE6DF]/90 leading-relaxed pt-1">
+              <p className="text-sm sm:text-base text-[#D6DDD7] leading-relaxed pt-1">
                 {currentPeriod.context}
               </p>
             </header>
 
             {/* Documented Events */}
             <div className="space-y-3">
-              <h4 className="text-xs font-mono tracking-wider text-[#C9A86A]">
-                ACONTECIMENTOS DOCUMENTADOS
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#3CD08E]">
+                Acontecimentos Documentados
               </h4>
-              <ul className="space-y-2.5 text-sm text-[#A2ACA6] leading-relaxed">
+              <ul className="space-y-2.5 text-sm text-[#B5C0B8] leading-relaxed">
                 {currentPeriod.events.map((ev, index) => (
                   <li key={index} className="flex items-start gap-3">
                     <span
                       aria-hidden="true"
-                      className="mt-2 w-1.5 h-1.5 bg-[#C9A86A] shrink-0"
+                      className="mt-2 w-1.5 h-1.5 rounded-full bg-[#42D392] shrink-0"
                     />
-                    <span className="text-[#EAE6DF]/90">{ev}</span>
+                    <span className="text-[#EAECE7]">{ev}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
             {/* Documented Characters */}
-            <div className="space-y-3 pt-2 border-t border-[#C9A86A]/15">
-              <h4 className="flex items-center gap-2 text-xs font-mono tracking-wider text-[#C9A86A]">
+            <div className="space-y-3 pt-4 border-t border-[#243B2C]">
+              <h4 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3CD08E]">
                 <Users className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>PERSONAGENS DOCUMENTADOS NO PERÍODO</span>
+                <span>Personagens Documentados no Período</span>
               </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {currentPeriod.characters.map((person) => (
                   <div
                     key={person.id}
-                    className="p-4 bg-[#0C1210] border border-[#C9A86A]/15 space-y-2.5"
+                    className="p-4 rounded-xl bg-[#0C150F] border border-[#243B2C] space-y-2.5"
                   >
                     <div className="flex items-start gap-3">
                       {person.imageSrc && (
@@ -165,23 +175,23 @@ export const BeyondTimeSection: React.FC<BeyondTimeSectionProps> = ({
                           alt={person.imageAlt ?? person.name}
                           loading="lazy"
                           referrerPolicy="no-referrer"
-                          className="w-14 h-16 object-cover border border-[#C9A86A]/35 shrink-0"
+                          className="w-14 h-16 rounded-lg object-cover border border-[#2A4535] shrink-0"
                         />
                       )}
                       <div className="space-y-1 min-w-0">
-                        <p className="font-serif text-lg font-semibold text-[#EAE6DF] leading-snug">
+                        <p className="font-serif text-lg font-semibold text-[#F2F4F0] leading-snug">
                           {person.name}
                         </p>
-                        <p className="text-xs font-mono text-[#DFC28D]">
+                        <p className="text-xs font-medium text-[#D4A843]">
                           {person.role}
                         </p>
                       </div>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#A2ACA6] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#B5C0B8] leading-relaxed">
                       {person.connectionToPiratini}
                     </p>
                     {person.photoCredit && (
-                      <p className="text-[10px] font-mono text-[#C9A86A]/80">
+                      <p className="text-[11px] font-medium text-[#9BA89F]">
                         {person.photoCredit}
                       </p>
                     )}
@@ -191,11 +201,11 @@ export const BeyondTimeSection: React.FC<BeyondTimeSectionProps> = ({
             </div>
 
             {/* Story Synthesis */}
-            <div className="p-4 bg-[#0D1A15] border border-[#C9A86A]/20">
-              <p className="text-xs font-mono text-[#C9A86A] mb-1">
-                SÍNTESE HISTÓRICA
+            <div className="p-4 rounded-xl bg-[#0F1E15] border border-[#243B2C]">
+              <p className="text-xs font-semibold text-[#D4A843] mb-1">
+                Síntese Histórica
               </p>
-              <p className="text-sm text-[#EAE6DF]/90 leading-relaxed">
+              <p className="text-sm text-[#EAECE7] leading-relaxed">
                 {currentPeriod.stories}
               </p>
             </div>
@@ -205,7 +215,7 @@ export const BeyondTimeSection: React.FC<BeyondTimeSectionProps> = ({
           <div className="lg:col-span-5 space-y-6">
             <ArchivalFrame
               motif={currentPeriod.frameMotif}
-              label={`PERÍODO ${currentPeriod.yearLabel}`}
+              label={`Período ${currentPeriod.yearLabel}`}
               sublabel={currentPeriod.frameCaption}
               imageSrc={currentPeriod.imageSrc}
               imageAlt={currentPeriod.imageAlt}
@@ -213,9 +223,9 @@ export const BeyondTimeSection: React.FC<BeyondTimeSectionProps> = ({
               aspectClass="aspect-[4/3]"
             />
 
-            <div className="border-t border-[#C9A86A]/15 pt-5 space-y-3">
-              <h4 className="text-xs font-mono tracking-wider text-[#C9A86A]">
-                LUGARES RELACIONADOS (ABRIR DOSSIÊ)
+            <div className="border-t border-[#243B2C] pt-5 space-y-3">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#3CD08E]">
+                Lugares Relacionados (Abrir Dossiê)
               </h4>
               <div className="flex flex-col gap-2.5">
                 {relatedLandmarks.map((landmark) => (
@@ -223,17 +233,17 @@ export const BeyondTimeSection: React.FC<BeyondTimeSectionProps> = ({
                     key={landmark.id}
                     type="button"
                     onClick={() => onOpenLandmarkDossier(landmark.id)}
-                    className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left bg-[#0C1210] hover:bg-[#11201A] border border-[#C9A86A]/20 hover:border-[#C9A86A]/55 rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A86A]"
+                    className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left bg-[#0C150F] hover:bg-[#195538]/40 border border-[#243B2C] hover:border-[#3CD08E]/50 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#42D392]"
                   >
                     <div className="min-w-0">
-                      <span className="block text-[11px] font-mono text-[#C9A86A]">
+                      <span className="block text-[11px] font-semibold text-[#D4A843]">
                         {landmark.code}
                       </span>
-                      <span className="block text-sm font-medium text-[#EAE6DF] truncate">
+                      <span className="block text-sm font-semibold text-[#F2F4F0] truncate">
                         {landmark.name}
                       </span>
                     </div>
-                    <ArrowUpRight className="w-4 h-4 text-[#DFC28D] shrink-0" />
+                    <ArrowUpRight className="w-4 h-4 text-[#42D392] shrink-0" />
                   </button>
                 ))}
               </div>

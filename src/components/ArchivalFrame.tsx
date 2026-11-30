@@ -12,12 +12,13 @@ interface ArchivalFrameProps {
   imageAlt?: string;
   photoCredit?: string;
   objectPosition?: string;
+  rounded?: boolean;
 }
 
 /**
  * Moldura curatorial do portal Piratini — Nossa História, Nossa Cidade.
  * Exibe fotografia real verificada quando disponível; caso contrário, mantém
- * espaço visual sóbrio aguardando imagem autêntica (sem desenhos ilustrativos substitutos).
+ * espaço visual sóbrio aguardando imagem autêntica.
  */
 export const ArchivalFrame: React.FC<ArchivalFrameProps> = ({
   label,
@@ -28,6 +29,7 @@ export const ArchivalFrame: React.FC<ArchivalFrameProps> = ({
   imageAlt,
   photoCredit,
   objectPosition = 'object-center',
+  rounded = true,
 }) => {
   const [imgError, setImgError] = useState(false);
 
@@ -36,11 +38,12 @@ export const ArchivalFrame: React.FC<ArchivalFrameProps> = ({
   }, [imageSrc]);
 
   const showRealImage = Boolean(imageSrc) && !imgError;
+  const radiusClass = rounded ? 'rounded-xl' : '';
 
   if (showRealImage) {
     return (
       <figure
-        className={`relative w-full ${aspectClass} overflow-hidden bg-[#060908] border border-[#C9A86A]/30 select-none`}
+        className={`relative w-full ${aspectClass} overflow-hidden bg-[#0A120D] border border-[#243B2C] ${radiusClass} select-none`}
       >
         <img
           src={imageSrc}
@@ -51,32 +54,25 @@ export const ArchivalFrame: React.FC<ArchivalFrameProps> = ({
           className={`w-full h-full object-cover ${objectPosition} transition-transform duration-500 group-hover:scale-[1.02]`}
         />
 
-        {/* Measured dark scrim for guaranteed text legibility */}
+        {/* Measured dark forest gradient scrim for legibility */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070A09]/92 via-[#070A09]/25 to-[#070A09]/55"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A110C]/90 via-[#0A110C]/15 to-[#0A110C]/45"
         />
 
-        {/* Subtle inner brass border */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-2.5 border border-[#C9A86A]/20"
-        />
-
-        {/* Top archival classification */}
-        <div className="absolute top-3.5 inset-x-4 z-10 flex items-center justify-between gap-2 text-[11px] font-mono tracking-wider text-[#DFC28D]">
-          <span className="truncate drop-shadow">{label}</span>
-          <span className="shrink-0 text-[#EAE6DF]/85 drop-shadow">
-            PIRATINI · RS
+        {/* Top subtle classification */}
+        <div className="absolute top-3 inset-x-3.5 z-10 flex items-center justify-between gap-2 text-[11px] font-medium text-[#F2F4F0]">
+          <span className="truncate px-2.5 py-1 rounded-full bg-[#0A110C]/75 backdrop-blur-sm border border-[#243B2C] text-[#3CD08E]">
+            {label}
           </span>
         </div>
 
         {/* Bottom verified caption / credit */}
-        <figcaption className="absolute bottom-3.5 inset-x-4 z-10 border-t border-[#C9A86A]/25 pt-2">
+        <figcaption className="absolute bottom-3 inset-x-3.5 z-10">
           <p
             className={`${
               compact ? 'text-[11px]' : 'text-xs'
-            } text-[#EAE6DF]/95 leading-snug drop-shadow`}
+            } text-[#EAECE7] leading-snug drop-shadow`}
           >
             {photoCredit ?? sublabel}
           </p>
@@ -87,51 +83,27 @@ export const ArchivalFrame: React.FC<ArchivalFrameProps> = ({
 
   return (
     <div
-      className={`relative w-full ${aspectClass} overflow-hidden bg-gradient-to-br from-[#0D1A15] via-[#09110E] to-[#060908] border border-[#C9A86A]/25 flex flex-col justify-between p-4 sm:p-5 select-none`}
+      className={`relative w-full ${aspectClass} overflow-hidden bg-gradient-to-br from-[#13251B] via-[#0E1A13] to-[#0A110C] border border-[#243B2C] ${radiusClass} flex flex-col justify-between p-4 sm:p-5 select-none`}
     >
-      {/* Subtle architectural dark grid (texture only, not an illustration) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.04]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, #C9A86A 1px, transparent 1px), linear-gradient(to bottom, #C9A86A 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
-        }}
-      />
-
-      {/* Inner museum mat border */}
-      <div
-        className="pointer-events-none absolute inset-2.5 border border-[#C9A86A]/15"
-        aria-hidden="true"
-      />
-      <span className="pointer-events-none absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-[#C9A86A]/50" />
-      <span className="pointer-events-none absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-[#C9A86A]/50" />
-      <span className="pointer-events-none absolute bottom-2.5 left-2.5 w-3 h-3 border-b border-l border-[#C9A86A]/50" />
-      <span className="pointer-events-none absolute bottom-2.5 right-2.5 w-3 h-3 border-b border-r border-[#C9A86A]/50" />
-
-      {/* Top archival classification */}
-      <div className="relative z-10 flex items-center justify-between gap-2 text-[11px] font-mono tracking-wider text-[#C9A86A]/85 px-1">
+      <div className="relative z-10 flex items-center justify-between gap-2 text-[11px] font-medium text-[#3CD08E]">
         <span className="truncate">{label}</span>
-        <span className="shrink-0 text-[#A2ACA6]">PIRATINI · RS</span>
+        <span className="shrink-0 text-[#9BA89F]">Piratini · RS</span>
       </div>
 
-      {/* Clean typographic reserved notice (no golden drawings/illustrations) */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 py-3 gap-2.5">
-        <div className="w-9 h-9 border border-[#C9A86A]/25 bg-[#070A09]/75 flex items-center justify-center text-[#C9A86A]/80">
+        <div className="w-10 h-10 rounded-full border border-[#2A4535] bg-[#134D32]/60 flex items-center justify-center text-[#42D392]">
           <Camera className="w-4 h-4" aria-hidden="true" />
         </div>
-        <p className="text-xs font-mono tracking-wider text-[#DFC28D]/85">
-          ACERVO FOTOGRÁFICO EM EXPANSÃO
+        <p className="text-xs font-medium tracking-wide text-[#D4A843]">
+          Acervo Fotográfico em Expansão
         </p>
       </div>
 
-      {/* Bottom curatorial reserve caption */}
-      <div className="relative z-10 border-t border-[#C9A86A]/15 pt-2.5 px-1">
+      <div className="relative z-10 border-t border-[#243B2C] pt-2.5">
         <p
           className={`${
             compact ? 'text-[11px]' : 'text-xs'
-          } text-[#A2ACA6] leading-snug`}
+          } text-[#9BA89F] leading-snug`}
         >
           {sublabel}
         </p>

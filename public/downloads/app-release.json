@@ -1,0 +1,19 @@
+{
+  "appName": "Piratini — Nossa História, Nossa Cidade",
+  "packageName": "com.piratini.nossahistoria",
+  "available": false,
+  "apkUrl": "/downloads/piratini-app.apk",
+  "downloadFileName": "Piratini-Nossa-Historia.apk",
+  "version": null,
+  "releaseDate": null,
+  "fileSize": null,
+  "minAndroid": "Android 8.0 ou superior",
+  "releaseNotices": [
+    {
+      "id": "canal-oficial-apk",
+      "date": "Novembro de 2026",
+      "title": "Publicação direta de versões Android",
+      "message": "Esta seção está preparada para hospedar o pacote oficial APK do aplicativo Piratini. Assim que uma nova versão for publicada no servidor, o link de download, o tamanho do arquivo, a versão e a data serão atualizados automaticamente."
+    }
+  ]
+}
