@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { ArchivalFrame } from './ArchivalFrame';
 
-const OFFICIAL_EMAIL = 'marciors2587@gmail.com';
+const OFFICIAL_EMAIL = 'piratinirsfarroupilha@gmail.com';
 const CONTACT_MAILTO = `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(
   'Contato — Projeto Piratini'
 )}`;

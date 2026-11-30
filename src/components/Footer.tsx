@@ -29,10 +29,10 @@ export const Footer: React.FC = () => {
               <p>
                 Contato oficial:{' '}
                 <a
-                  href="mailto:marciors2587@gmail.com?subject=Contato%20%E2%80%94%20Projeto%20Piratini"
+                  href="mailto:piratinirsfarroupilha@gmail.com?subject=Contato%20%E2%80%94%20Projeto%20Piratini"
                   className="font-medium text-[#42D392] hover:text-[#56DF9F] underline underline-offset-4 transition-colors"
                 >
-                  marciors2587@gmail.com
+                  piratinirsfarroupilha@gmail.com
                 </a>
               </p>
             </div>
